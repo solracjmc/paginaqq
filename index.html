@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Jinete de los Llanos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Paisaje llanero animado */
+        .landscape {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                #87CEEB 0%, 
+                #98E4FF 30%, 
+                #FFE4B5 70%, 
+                #90EE90 100%
+            );
+            z-index: -3;
+        }
+
+        /* Sol animado */
+        .sun {
+            position: absolute;
+            top: 15%;
+            right: 20%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #FFD700 30%, #FFA500 70%);
+            border-radius: 50%;
+            animation: sunGlow 4s ease-in-out infinite alternate;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        @keyframes sunGlow {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* Nubes */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            animation: float 20s linear infinite;
+        }
+
+        .cloud1 {
+            top: 20%;
+            left: -150px;
+            width: 120px;
+            height: 40px;
+            animation-delay: 0s;
+        }
+
+        .cloud2 {
+            top: 30%;
+            left: -100px;
+            width: 80px;
+            height: 25px;
+            animation-delay: -5s;
+        }
+
+        .cloud3 {
+            top: 25%;
+            left: -200px;
+            width: 100px;
+            height: 30px;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Pastizales */
+        .grass {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(180deg, 
+                rgba(144, 238, 144, 0) 0%, 
+                rgba(144, 238, 144, 0.3) 30%, 
+                rgba(34, 139, 34, 0.6) 100%
+            );
+        }
+
+        /* Árboles lejanos */
+        .tree {
+            position: absolute;
+            bottom: 150px;
+        }
+
+        .tree1 {
+            left: 10%;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 60px solid #228B22;
+        }
+
+        .tree2 {
+            left: 80%;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 45px solid #32CD32;
+        }
+
+        /* Contenedor del cuento */
+        .story-container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 5vh;
+            margin-bottom: 5vh;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .story-title {
+            text-align: center;
+            color: #8B4513;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+
+        .story-content {
+            line-height: 1.8;
+            font-size: 1.2em;
+            color: #2F4F4F;
+            text-align: justify;
+            columns: 1;
+        }
+
+        .story-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .story-content::first-letter {
+            font-size: 3em;
+            float: left;
+            line-height: 1;
+            margin: 0 8px 0 0;
+            color: #8B4513;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Efectos de viento en el texto */
+        .wind-effect {
+            animation: textWave 3s ease-in-out infinite;
+        }
+
+        @keyframes textWave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .story-container {
+                margin: 20px;
+                padding: 25px;
+            }
+            
+            .story-title {
+                font-size: 2em;
+            }
+            
+            .story-content {
+                font-size: 1.1em;
+                columns: 1;
+            }
+
+            .sun {
+                width: 60px;
+                height: 60px;
+                top: 10%;
+                right: 15%;
+            }
+        }
+
+        /* Animación de entrada para párrafos */
+        .story-content p {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .story-content p:nth-child(1) { animation-delay: 0.2s; }
+        .story-content p:nth-child(2) { animation-delay: 0.4s; }
+        .story-content p:nth-child(3) { animation-delay: 0.6s; }
+        .story-content p:nth-child(4) { animation-delay: 0.8s; }
+        .story-content p:nth-child(5) { animation-delay: 1s; }
+        .story-content p:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Paisaje de fondo -->
+    <div class="landscape">
+        <div class="sun"></div>
+        
+        <!-- Nubes flotantes -->
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        
+        <!-- Árboles lejanos -->
+        <div class="tree tree1"></div>
+        <div class="tree tree2"></div>
+        
+        <!-- Pastizales -->
+        <div class="grass"></div>
+    </div>
+
+    <!-- Contenido del cuento -->
+    <div class="story-container">
+        <h1 class="story-title wind-effect">El Jinete de los Llanos</h1>
+        
+        <div class="story-content">
+            <p>En los vastos llanos de Arauca, donde el horizonte se pierde entre el cielo infinito y la sabana dorada, vivía un jinete legendario conocido como El Centauro de los Vientos. Su nombre era Santiago, pero los llaneros lo llamaban simplemente "El Jinete", pues no había hombre que montara con tanta gracia y destreza en toda la región.</p>
+
+            <p>Santiago cabalgaba un caballo criollo de pelaje tostado, fuerte como el viento y noble como la tierra que lo vio nacer. Juntos recorrían los llanos al amanecer, cuando la brisa fresca despertaba a las garzas y el sol pintaba de oro las aguas de los caños. Era un espectáculo digno de contemplar: hombre y caballo moviéndose como una sola criatura, en perfecta armonía con la naturaleza salvaje.</p>
+
+            <p>Una mañana, mientras arreaba el ganado hacia los pastos frescos, Santiago escuchó el lamento lastimero de un ternero extraviado. El pequeño animal había caído en una laguna cenagosa y luchaba desesperadamente por salir. Sin dudarlo un instante, el jinete desmontó y se adentró en las aguas turbias, enfrentando los peligros de los caimanes y las anacondas que habitaban esas profundidades.</p>
+
+            <p>Con sus manos callosas pero gentiles, Santiago rescató al ternero y lo devolvió a su madre. La vaca, agradecida, mugió suavemente mientras limpiaba a su cría. El jinete sonrió, sabiendo que había hecho lo correcto. En los llanos, la vida de cada animal era sagrada, y protegerla era el deber de todo llanero de corazón noble.</p>
+
+            <p>Desde ese día, la historia de Santiago se extendió por toda la llanura como el canto del turpial en las mañanas. Los niños de los pueblos cercanos soñaban con ser como él, y los ancianos contaban su historia junto al fuego, mientras las estrellas brillaban intensamente en el cielo despejado de la sabana.</p>
+
+            <p>Y así, entre el murmullo del viento y el galope eterno de su caballo, Santiago siguió siendo el guardián silencioso de los llanos, protegiendo la tierra que amaba y manteniendo vivas las tradiciones de su pueblo, como un verdadero hijo de la inmensidad llanera.</p>
+        </div>
+    </div>
+</body>
+</html>
